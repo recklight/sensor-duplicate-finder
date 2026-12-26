@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensor-duplicate-finder"
+version = "0.1.0"
+description = "Finds stretches of sensor recordings that were written twice, bit for bit, at any offset, inside one file or between two people"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Fu-Kai Chuang" }]
+keywords = [
+    "duplicate-detection",
+    "data-quality",
+    "wearable-sensors",
+    "accelerometer",
+    "human-activity-recognition",
+    "time-series",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+sensor-duplicate-finder = "sensor_duplicate_finder.cli:main"
+
+[project.urls]
+Repository = "https://github.com/recklight/sensor-duplicate-finder"
+Issues = "https://github.com/recklight/sensor-duplicate-finder/issues"
+
+[tool.setuptools]
+packages = ["sensor_duplicate_finder"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+format.exclude = ["*.md"] # newer versions also format the code blocks inside Markdown
+lint.select = ["B", "E", "F", "I", "RUF", "UP", "W"]

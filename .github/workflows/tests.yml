@@ -1,0 +1,67 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    # The Windows runner defaults to PowerShell, which judges a multi-line step by its last
+    # command only. With bash everywhere, any failing line fails the step.
+    defaults:
+      run:
+        shell: bash
+    # The Windows runner uses code page cp1252, and other characters raise UnicodeEncodeError
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Pytest
+        run: python -m pytest -q
+
+      - name: The example from the README
+        run: |
+          python examples/make_example.py example_data
+          sensor-duplicate-finder example_data --columns ax,ay,az --time t --min-rows 50 --person-from-name "subject([0-9]+)"
+
+  oldest-deps:
+    name: Oldest supported dependencies (Python 3.10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+      - name: Install the oldest dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "numpy==1.24.*" "pandas==2.0.*" "pytest==8.0.*"
+          pip install -e . --no-deps
+      - name: Pytest
+        run: python -m pytest -q

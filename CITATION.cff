@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the program or the results in your research, please cite it as below."
+title: "sensor-duplicate-finder"
+abstract: "A command that finds stretches of sensor recordings that were written twice, bit for bit, at any offset, inside one file or between two people. It first plants copies in the recordings to show that it would find them, and prints how much of the data is too still to search. With it I searched the accelerometer recordings of seven public activity and fall datasets."
+type: software
+authors:
+  - family-names: "Chuang"
+    given-names: "Fu-Kai"
+    orcid: "https://orcid.org/0009-0009-2123-8230"
+version: 0.1.0
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/recklight/sensor-duplicate-finder"
+keywords:
+  - duplicate-detection
+  - data-quality
+  - wearable-sensors
+  - accelerometer
+  - human-activity-recognition

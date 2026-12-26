@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Testing / linting caches
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded datasets, the example folder and its result
+data/
+example_data/
+copies.csv
